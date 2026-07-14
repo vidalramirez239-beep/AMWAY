@@ -1,0 +1,335 @@
+/* Custom Styling for Amway Catalogue Clone */
+
+:root {
+  /* Colors */
+  --primary-color: #2b704c; /* Nutrilite Dark Green */
+  --primary-light: #449d6d;
+  --primary-dark: #1b4931;
+  --accent-color: #e5a93b; /* Warm Gold */
+  --accent-light: #fad674;
+  --accent-dark: #b87e22;
+  
+  --bg-app: #f6f8f7;
+  --bg-card: #ffffff;
+  --bg-sidebar: #ffffff;
+  --bg-footer: #151e19;
+  
+  --text-main: #222d26;
+  --text-muted: #5e6b61;
+  --text-light: #ffffff;
+  
+  --border-light: #e3e8e5;
+  --shadow-sm: 0 2px 4px rgba(27, 73, 49, 0.04);
+  --shadow-md: 0 8px 16px rgba(27, 73, 49, 0.06);
+  --shadow-lg: 0 16px 32px rgba(27, 73, 49, 0.1);
+  --shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.06);
+  
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 24px;
+  
+  /* Fonts */
+  --font-headings: 'Outfit', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-headings);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-app);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd3ce;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+}
+
+/* Glassmorphism Classes */
+.glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(27, 73, 49, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* Layout container */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Flex & Grid Utilities */
+.grid-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 32px;
+  padding: 32px 0;
+}
+
+@media (max-width: 900px) {
+  .grid-layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px 0;
+  }
+}
+
+/* Buttons */
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  padding: 10px 16px;
+  font-family: var(--font-headings);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 6px -1px rgba(43, 112, 76, 0.15);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px -1px rgba(43, 112, 76, 0.25);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius-sm);
+  padding: 10px 16px;
+  font-family: var(--font-headings);
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.25s ease;
+}
+
+.btn-secondary:hover {
+  background-color: rgba(43, 112, 76, 0.05);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating Badges */
+.badge-code {
+  font-size: 0.72rem;
+  font-weight: 600;
+  background-color: #e8ece9;
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+  display: inline-block;
+}
+
+.price-tag {
+  font-family: var(--font-headings);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary-color);
+}
+
+/* ==========================================================================
+   SEO Layout & Mobile/Tablet Responsiveness Enhancements
+   ========================================================================== */
+
+/* Header Layout & Navigation Styles */
+.header-content-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+  transition: all 0.3s ease;
+}
+
+.header-search-container {
+  position: relative;
+  max-width: 400px;
+  width: 100%;
+  margin: 0 24px;
+  display: block;
+}
+
+.header-right-side {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Sidebar Collapsible Filter Options for Mobile */
+.mobile-filter-toggle {
+  display: none;
+}
+
+.sidebar-filters-content {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Modal detail card desktop defaults */
+.product-modal-card {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Tablet Layout (max-width: 900px) */
+@media (max-width: 900px) {
+  /* Header badges hidden */
+  .nav-badges {
+    display: none !important;
+  }
+  
+  .header-search-container {
+    max-width: 260px;
+    margin: 0 16px;
+  }
+  
+  /* Collapsible Filters on Tablet/Mobile */
+  .mobile-filter-toggle {
+    display: flex !important;
+  }
+  
+  .sidebar-filters-content {
+    display: none !important;
+    margin-top: 12px;
+    animation: fadeIn 0.25s ease forwards;
+  }
+  
+  .sidebar-filters-content.open {
+    display: flex !important;
+  }
+}
+
+/* Mobile Layout (max-width: 600px) */
+@media (max-width: 600px) {
+  /* Stacked navigation elements */
+  .header-content-wrapper {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 14px 0;
+    gap: 12px;
+  }
+  
+  .header-search-container {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+    margin: 0;
+  }
+  
+  .header-right-side {
+    gap: 12px;
+  }
+
+  /* Responsive Hero Text */
+  section h1 {
+    font-size: 1.8rem !important;
+    line-height: 1.25 !important;
+    margin-bottom: 12px !important;
+  }
+  
+  section p {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    margin-bottom: 18px !important;
+  }
+  
+  /* Cart Drawer and Detail Modal adaptations */
+  .animate-slide-in-right {
+    max-width: 100% !important;
+  }
+
+  .product-modal-card {
+    grid-template-columns: 1fr !important;
+  }
+  
+  .product-modal-card > div:first-of-type {
+    border-right: none !important;
+    border-bottom: 1px solid #f0f4f2 !important;
+    padding: 24px !important;
+  }
+  
+  .product-modal-card > div:last-of-type {
+    padding: 24px !important;
+  }
+}
